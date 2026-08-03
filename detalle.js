@@ -34,6 +34,7 @@ function cargarCarrito() {
         return;
     }
 
+
     carrito.forEach(producto => {
 
         const tarjeta = document.createElement("div");
@@ -168,6 +169,10 @@ function agregarAlCarrito() {
 }
 
 cargar();
+
+const agregar = () => {
+    window.location.href = "carrito.html";
+}
 
 
 
