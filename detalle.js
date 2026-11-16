@@ -6,9 +6,13 @@ let contar = 0;
 
 const cargar = () => {
 
+    const contenedor = document.getElementById("boxproductos");
+
     if (!productojson) {
-        document.getElementById("boxproductos").innerHTML =
-            '<p>Producto no encontrado. <a href="producto.html">Volver</a></p>';
+        contenedor.innerHTML = `
+            <p>Producto no encontrado.
+            <a href="producto.html">Volver</a></p>
+        `;
         return;
     }
 
@@ -18,7 +22,9 @@ const cargar = () => {
     parrafo.innerHTML = `
         <h2 id="nombre">${productojson.nombre}</h2>
 
-        <img src="${productojson.imagen}" alt="${productojson.nombre}" width="200">
+        <img src="${productojson.imagen}"
+             alt="${productojson.nombre}"
+             width="200">
 
         <p id="detalle">${productojson.descripcion}</p>
 
@@ -27,24 +33,27 @@ const cargar = () => {
         <p>Stock disponible: ${productojson.stock}</p>
 
         <div id="boxcontador">
-            <button id="btnrestar">-</button>
+            <button id="btnrestar" type="button">-</button>
             <p id="contador">0</p>
-            <button id="btnsumar">+</button>
+            <button id="btnsumar" type="button">+</button>
         </div>
 
-        <p>Subtotal: $ <span id="total">${productojson.precio * contar}</span></p>
+        <p>Subtotal: $ <span id="total">0</span></p>
 
-        <button id="btnagregar">Agregar al carrito</button>
+        <button id="btnagregar" type="button">
+            Agregar al carrito
+        </button>
     `;
 
-    document.getElementById("boxproductos").appendChild(parrafo);
+    contenedor.innerHTML = "";
+    contenedor.appendChild(parrafo);
 
     document.getElementById("btnrestar").addEventListener("click", restar);
     document.getElementById("btnsumar").addEventListener("click", sumar);
     document.getElementById("btnagregar").addEventListener("click", agregar);
-};
 
-cargar();
+    vercarrito();
+};
 
 const restar = () => {
 
@@ -52,6 +61,7 @@ const restar = () => {
         contar--;
         actualizar();
     }
+
 };
 
 const sumar = () => {
@@ -62,6 +72,7 @@ const sumar = () => {
     } else {
         alert("Stock máximo");
     }
+
 };
 
 const actualizar = () => {
@@ -70,6 +81,7 @@ const actualizar = () => {
 
     document.getElementById("total").textContent =
         Number(productojson.precio) * contar;
+
 };
 
 const agregar = () => {
@@ -122,7 +134,7 @@ const vercarrito = () => {
     if (contadorcarrito) {
 
         let cantidadtotal = carrito.reduce(
-            (total, producto) => total + producto.cantidad,
+            (total, producto) => total + Number(producto.cantidad),
             0
         );
 
@@ -133,4 +145,4 @@ const vercarrito = () => {
     }
 };
 
-vercarrito();
+cargar();

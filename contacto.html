@@ -1,11 +1,160 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Contacto | CAD</title>
+
+    <link rel="stylesheet" href="estilo.css">
+
+    <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 </head>
+
 <body>
-    
+
+    <header>
+        <div class="header-inner">
+
+            <a href="index.html" class="logo">
+                <img src="IMG/a_logo_design_for_a_culinary_brand_named_cad_is.png"
+                     alt="Logo CAD">
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="producto.html">Productos</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+
+                    <li>
+                        <a href="carrito.html">
+                            <span class="material-symbols-outlined">
+                                shopping_cart
+                            </span>
+                            <span id="contadorcarrito">0</span>
+                        </a>
+                    </li>
+
+                    <li><a href="login.html">Ingresar</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="pagina-contacto">
+
+        <section class="contacto-intro">
+            <h1>¡Estamos para ayudarte!</h1>
+
+            <p>
+                ¿Tenés alguna consulta sobre nuestros productos?
+                ¿Querés realizar un pedido o dejarnos una sugerencia?
+                Escribinos, queremos conocerte.
+            </p>
+        </section>
+
+        <section class="contacto-contenedor">
+
+            <div class="contacto-info">
+
+                <h2>Contactate con CAD</h2>
+
+                <p>
+                    En CAD nos encanta compartir el sabor de lo casero.
+                    Estamos disponibles para responder tus dudas y ayudarte
+                    con tus pedidos.
+                </p>
+
+                <div class="contacto-dato">
+                    <span class="material-symbols-outlined">location_on</span>
+                    <div>
+                        <h3>Ubicación</h3>
+                        <p>Av. Siempre Viva 2450</p>
+                    </div>
+                </div>
+
+                <div class="contacto-dato">
+                    <span class="material-symbols-outlined">mail</span>
+                    <div>
+                        <h3>Correo electrónico</h3>
+                        <p>Podés escribirnos mediante el formulario.</p>
+                    </div>
+                </div>
+
+                <div class="contacto-dato">
+                    <span class="material-symbols-outlined">favorite</span>
+                    <div>
+                        <h3>Nuestra atención</h3>
+                        <p>Queremos que disfrutes de cada preparación.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="contacto-formulario">
+
+                <h2>Envianos un mensaje</h2>
+
+                <form id="formContacto">
+
+                    <label for="nombre">Nombre completo</label>
+                    <input
+                        type="text"
+                        id="nombre"
+                        placeholder="Ingresá tu nombre"
+                        required
+                    >
+
+                    <label for="email">Correo electrónico</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="ejemplo@gmail.com"
+                        required
+                    >
+
+                    <label for="asunto">Asunto</label>
+                    <input
+                        type="text"
+                        id="asunto"
+                        placeholder="¿Sobre qué querés consultar?"
+                        required
+                    >
+
+                    <label for="mensaje">Mensaje</label>
+                    <textarea
+                        id="mensaje"
+                        rows="5"
+                        placeholder="Escribí tu mensaje..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="btn-contacto">
+                        Enviar mensaje
+                    </button>
+
+                </form>
+
+                <p id="respuestaContacto"></p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h2>CAD</h2>
+        <p>sophia fernandez y martina gavazza.</p>
+        <p>Mano Amiga Santa Maria</p>
+        <p>Contacto CAD</p>
+    </footer>
+
+    <script type="module" src="contacto.js"></script>
+
 </body>
 </html>

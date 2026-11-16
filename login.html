@@ -1,16 +1,114 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+
+    <title>Ingresar | CAD</title>
+
+    <link rel="stylesheet" href="estilo.css">
+
+    <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 </head>
+
 <body>
-    <button id="btnLogin">Ingresar con Google</button>
-     <button id="btnLogout" style="display:none">Salir</button>
-      <span id="usuario"></span>
 
+    <header>
+        <div class="header-inner">
 
-     <script type="module" src="login.js"></script>
+            <a href="index.html" class="logo">
+                <img src="IMG/a_logo_design_for_a_culinary_brand_named_cad_is.png"
+                     alt="Logo CAD">
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="producto.html">Productos</a></li>
+                    <li><a href="recetas.html">Recetas</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+
+                    <li>
+                        <a href="carrito.html">
+                            <span class="material-symbols-outlined">
+                                shopping_cart
+                            </span>
+                            <span id="contadorcarrito">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <main class="login-pagina">
+
+        <section class="login-card">
+
+            <div class="login-logo">
+                <img src="IMG/a_logo_design_for_a_culinary_brand_named_cad_is.png"
+                     alt="CAD">
+            </div>
+
+            <h1>¡Bienvenido a CAD!</h1>
+
+            <p class="login-descripcion">
+                Ingresá a tu cuenta para disfrutar de nuestros productos
+                y novedades.
+            </p>
+
+            <div id="sesionCerrada">
+
+                <button id="btnLogin" type="button">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg"
+                         alt="Google">
+                    Continuar con Google
+                </button>
+
+            </div>
+
+            <div id="sesionIniciada" style="display:none">
+
+                <div class="usuario-info">
+                    <img id="fotoUsuario" src="" alt="Foto de perfil">
+
+                    <h2 id="usuario"></h2>
+
+                    <p id="correoUsuario"></p>
+                </div>
+
+                <p class="mensaje-bienvenida">
+                    ¡Qué bueno tenerte en CAD!
+                </p>
+
+                <button id="btnLogout" type="button">
+                    Cerrar sesión
+                </button>
+
+            </div>
+
+            <p id="mensajeLogin"></p>
+
+            <a href="index.html" class="volver-inicio">
+                Volver al inicio
+            </a>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <h2>CAD</h2>
+        <p>sophia fernandez y martina gavazza.</p>
+        <p>Mano Amiga Santa Maria</p>
+        <p>Contacto CAD</p>
+    </footer>
+
+    <script type="module" src="login.js"></script>
+
 </body>
 </html>
