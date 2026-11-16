@@ -1,102 +1,16 @@
-function cargar() {
-        let producto = localStorage.getItem("producto")
-        let productojson = JSON.parse(producto)
-        let parrafo = document.createElement("div")
-        parrafo.id= "boxproducto"
-        parrafo.innerHTML=`<h2 id="nombre">${productojson.nombre}</h2>
-                        <img src="${productojson.imagen}" alt="" id="" width="200">
-                        <p id="detalle">${productojson.descripcion}</p>
-                        <h3 id="precio">$ ${productojson.precio}</h3>
-                        <p id="stock">${productojson.stock}</p>
-                        <div id="boxcontador">
-                        <button id="btnrestar" onclick="restar()">-</button>
-                        <button id="btnsumar" onclick="sumar()">+</button>
-                        </div>`
 
-        document.getElementById("boxproductos").appendChild(parrafo)
-}
+let producto = localStorage.getItem("producto");
+let productojson = JSON.parse(producto);
 
+let contar = 0;
 
-cargar()
-function cargarCarrito() {
+const cargar = () => {
 
-    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
-    const contenedor = document.getElementById("boxproductos");
-
-    contenedor.innerHTML = "";
-
-    if (carrito.length === 0) {
-        contenedor.innerHTML = `
-            <h2 style="text-align:center">
-                🛒 Tu carrito está vacío
-            </h2>
-        `;
-        return;
-    }
-
-
-    carrito.forEach(producto => {
-
-        const tarjeta = document.createElement("div");
-        tarjeta.classList.add("producto");
-
-        tarjeta.innerHTML = `
-            <img src="${producto.imagen}" alt="${producto.nombre}" class="imgproducto">
-
-            <div class="producto-info">
-                <h2>${producto.nombre}</h2>
-
-                <h3 class="precio">
-                    $${producto.precio.toFixed(2)}
-                </h3>
-
-                <p>
-                    Stock disponible: ${producto.stock}
-                </p>
-
-                <button onclick="verdetalle(${producto.id})" class="btn-agregar">
-                    Ver detalle
-                </button>
-            </div>
-        `;
-
-        contenedor.appendChild(tarjeta);
-    });
-}
-
-cargarCarrito();
-
-function verdetalle(id) {
-
-    const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
-
-    const producto = carrito.find(p => p.id === id);
-
-    if (!producto) return;
-
-    localStorage.setItem(
-        "productoSeleccionado",
-        JSON.stringify(producto)
-    );
-
-    window.location.href = "detalle.html";
-}
-
-
-let cantidad = 1;
-
-function cargar() {
-
-    // OJO: usar la misma clave que guardaste
-    let producto = localStorage.getItem("productoSeleccionado");
-
-    if (!producto) {
+    if (!productojson) {
         document.getElementById("boxproductos").innerHTML =
-            "<h2>Producto no encontrado</h2>";
+            '<p>Producto no encontrado. <a href="producto.html">Volver</a></p>';
         return;
     }
-
-    let productojson = JSON.parse(producto);
 
     let parrafo = document.createElement("div");
     parrafo.id = "boxproducto";
@@ -104,77 +18,119 @@ function cargar() {
     parrafo.innerHTML = `
         <h2 id="nombre">${productojson.nombre}</h2>
 
-        <img src="${productojson.imagen}" width="200">
+        <img src="${productojson.imagen}" alt="${productojson.nombre}" width="200">
 
         <p id="detalle">${productojson.descripcion}</p>
 
         <h3 id="precio">$ ${productojson.precio}</h3>
 
-        <p id="stock">
-            Stock disponible: ${productojson.stock}
-        </p>
+        <p>Stock disponible: ${productojson.stock}</p>
 
         <div id="boxcontador">
-            <button id="btnrestar" onclick="restar()">-</button>
-
-            <span id="cantidad">1</span>
-
-            <button id="btnsumar" onclick="sumar(${productojson.stock})">+</button>
+            <button id="btnrestar">-</button>
+            <p id="contador">0</p>
+            <button id="btnsumar">+</button>
         </div>
 
-        <h3>
-            Total: $
-            <span id="total">${productojson.precio}</span>
-        </h3>
+        <p>Subtotal: $ <span id="total">${productojson.precio * contar}</span></p>
 
-        <button onclick="agregarAlCarrito()">
-            Comprar
-        </button>
+        <button id="btnagregar">Agregar al carrito</button>
     `;
 
     document.getElementById("boxproductos").appendChild(parrafo);
 
-    window.productoActual = productojson;
-}
-
-function sumar(stock) {
-
-    if (cantidad < stock) {
-        cantidad++;
-        document.getElementById("cantidad").textContent = cantidad;
-        actualizarTotal();
-    }
-}
-
-function restar() {
-
-    if (cantidad > 1) {
-        cantidad--;
-        document.getElementById("cantidad").textContent = cantidad;
-        actualizarTotal();
-    }
-}
-
-function actualizarTotal() {
-
-    document.getElementById("total").textContent =
-        productoActual.precio * cantidad;
-}
-
-function agregarAlCarrito() {
-
-    alert(
-        `Agregaste ${cantidad} unidad(es) de ${productoActual.nombre}`
-    );
-}
+    document.getElementById("btnrestar").addEventListener("click", restar);
+    document.getElementById("btnsumar").addEventListener("click", sumar);
+    document.getElementById("btnagregar").addEventListener("click", agregar);
+};
 
 cargar();
 
+const restar = () => {
+
+    if (contar > 0) {
+        contar--;
+        actualizar();
+    }
+};
+
+const sumar = () => {
+
+    if (contar < Number(productojson.stock)) {
+        contar++;
+        actualizar();
+    } else {
+        alert("Stock máximo");
+    }
+};
+
+const actualizar = () => {
+
+    document.getElementById("contador").textContent = contar;
+
+    document.getElementById("total").textContent =
+        Number(productojson.precio) * contar;
+};
+
 const agregar = () => {
+
+    if (contar === 0) {
+        alert("Ingrese la cantidad de productos");
+        return;
+    }
+
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+
+    let productoExistente = carrito.find(
+        p => p.id === productojson.id
+    );
+
+    if (productoExistente) {
+
+        if (productoExistente.cantidad + contar > Number(productojson.stock)) {
+            alert("Stock máximo");
+            return;
+        }
+
+        productoExistente.cantidad += contar;
+
+    } else {
+
+        let productonuevo = {
+            id: productojson.id,
+            imagen: productojson.imagen,
+            nombre: productojson.nombre,
+            cantidad: contar,
+            precio: Number(productojson.precio),
+            stock: Number(productojson.stock)
+        };
+
+        carrito.push(productonuevo);
+    }
+
+    localStorage.setItem("carrito", JSON.stringify(carrito));
+
     window.location.href = "carrito.html";
-}
+};
 
+const vercarrito = () => {
 
+    let carrito = JSON.parse(localStorage.getItem("carrito")) || [];
 
+    let contadorcarrito = document.getElementById("contadorcarrito");
 
+    if (contadorcarrito) {
 
+        let cantidadtotal = carrito.reduce(
+            (total, producto) => total + producto.cantidad,
+            0
+        );
+
+        contadorcarrito.textContent = cantidadtotal;
+
+        contadorcarrito.style.display =
+            cantidadtotal > 0 ? "block" : "none";
+    }
+};
+
+vercarrito();

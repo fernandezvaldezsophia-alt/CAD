@@ -1,45 +1,84 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mercado Pago</title>
-    <link rel="stylesheet" href="estilo.css">
-</head>
-<body>
-    <header>
-        <h1>Mercado Pago Trucheli</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Inicio</a></li>
-                <li><a href="productos.html">Productos</a></li>
-                <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="carrito.html">Carrito</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main id="boxproductos">
-        <table>
-            <thead>
-                <tr>
-                    <th>Imagen</th>
-                    <th>Cantidad</th>
-                    <th>Producto</th>
-                    <th>Precio</th>
-                    <th>Editar</th>
-                </tr>
-            </thead>
-            <tbody id="lista">
 
-            </tbody>
-        </table>
+    <title>Mi carrito | C.A Dulces</title>
+
+    <link rel="stylesheet" href="estilo.css">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=shopping_cart">
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <h1>C.A Dulces</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="producto.html">Productos</a></li>
+                    <li><a href="recetas.html">Recetas</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+                    <li>
+                        <a href="carrito.html">
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                            <span id="contadorcarrito">0</span>
+                        </a>
+                    </li>
+                    <li><a href="login.html">Ingresar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <h2>Mi carrito de compras</h2>
+
+        <div class="tabla-carrito">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Imagen</th>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio</th>
+                        <th>Editar</th>
+                    </tr>
+                </thead>
+
+                <tbody id="lista"></tbody>
+            </table>
+
+        </div>
+
+        <div class="carrito-resumen">
+
+            <h3 id="totalapagar">
+                Precio total: $ 0
+            </h3>
+
+            <button id="finalizarcompra">
+                Finalizar compra
+            </button>
+
+        </div>
+
     </main>
-    <footer> 
-        <h2>Mercado Trucheli</h2>
-        <p>Av. Siempre Viva 550</p>
-        <p>+54 9 351 3325737</p>
+
+    <footer>
+        <h2>C.A Dulces</h2>
+        <p>Av. Siempre Viva 2450</p>
+        <p>Contacto C.A Dulces</p>
     </footer>
 
-    <script src="carrito.js"></script>
+    <script type="module" src="carrito.js"></script>
+
 </body>
 </html>

@@ -1,11 +1,56 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Productos | C.A Dulces</title>
+
+    <link rel="stylesheet" href="estilo.css">
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=shopping_cart">
 </head>
+
 <body>
-    
+
+    <header>
+        <div class="header-inner">
+            <h1>C.A Dulces</h1>
+
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="producto.html">Productos</a></li>
+                    <li><a href="recetas.html">Recetas</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+
+                    <li>
+                        <a href="carrito.html">
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                            <span id="contadorcarrito">0</span>
+                        </a>
+                    </li>
+
+                    <li><a href="login.html">Ingresar</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+    <h2>Nuestros productos</h2>
+    <p>Descubrí nuestras delicias caseras.</p>
+
+    <div id="boxproductos"></div>
+</main>
+
+    <footer>
+        <h2>C.A Dulces</h2>
+        <p>Av. Siempre Viva 2450</p>
+        <p>Contacto C.A Dulces</p>
+    </footer>
+
+    <script type="module" src="cargarproductos.js"></script>
+
 </body>
 </html>
