@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Mi carrito | C.A Dulces</title>
-
+    <link rel="icon" type="image/png" href="IMG/logo-cad.png">
     <link rel="stylesheet" href="estilo.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined&icon_names=shopping_cart">
 </head>
 
@@ -16,23 +16,29 @@
 
     <header>
         <div class="header-inner">
-            <h1>C.A Dulces</h1>
+            
+        <a href="index.html" class="logo">
+            <img src="IMG/a_logo_design_for_a_culinary_brand_named_cad_is.png" alt="Logo CAD">
+        </a>
 
-            <nav>
-                <ul>
-                    <li><a href="index.html">Inicio</a></li>
-                    <li><a href="producto.html">Productos</a></li>
-                    <li><a href="recetas.html">Recetas</a></li>
-                    <li><a href="contacto.html">Contacto</a></li>
-                    <li>
-                        <a href="carrito.html">
-                            <span class="material-symbols-outlined">shopping_cart</span>
-                            <span id="contadorcarrito">0</span>
-                        </a>
-                    </li>
+                   <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="producto.html">Productos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+
                     <li><a href="login.html">Ingresar</a></li>
-                </ul>
-            </nav>
+                    <a href="carrito.html">
+                        <span class="material-symbols-outlined">
+                            shopping_cart
+                        </span>
+                         <span id="contadorcarrito"></span>
+                    </a>
+                </li>
+
+            </ul>
+        </nav>
+
         </div>
     </header>
 
@@ -80,6 +86,7 @@
     </footer>
 
     <script type="module" src="carrito.js"></script>
+    <script src="contador.js"></script>
 
 </body>
 </html>

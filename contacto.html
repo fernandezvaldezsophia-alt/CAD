@@ -1,4 +1,4 @@
-
+   
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Contacto | CAD</title>
-
+     <link rel="icon" type="image/png" href="IMG/logo-cad.png">
     <link rel="stylesheet" href="estilo.css">
-
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet"
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined">
 </head>
@@ -27,18 +27,15 @@
                 <ul>
                     <li><a href="index.html">Inicio</a></li>
                     <li><a href="producto.html">Productos</a></li>
-                    <li><a href="contacto.html">Contacto</a></li>
-
+                    <li><a href="contacto.html" class="activo">Contacto</a></li>
+                    <li><a href="login.html">Ingresar</a></li>
                     <li>
                         <a href="carrito.html">
-                            <span class="material-symbols-outlined">
-                                shopping_cart
-                            </span>
-                            <span id="contadorcarrito">0</span>
+                            <span class="material-symbols-outlined">shopping_cart</span>
+                          <span id="contadorcarrito"></span>
+</a>
                         </a>
                     </li>
-
-                    <li><a href="login.html">Ingresar</a></li>
                 </ul>
             </nav>
 
@@ -48,12 +45,14 @@
     <main class="pagina-contacto">
 
         <section class="contacto-intro">
-            <h1>¡Estamos para ayudarte!</h1>
+            <span class="contacto-etiqueta">ESTAMOS PARA VOS</span>
+
+            <h1>¡Hablemos!</h1>
 
             <p>
-                ¿Tenés alguna consulta sobre nuestros productos?
-                ¿Querés realizar un pedido o dejarnos una sugerencia?
-                Escribinos, queremos conocerte.
+                ¿Tenés alguna consulta, querés realizar un pedido
+                o simplemente compartir una sugerencia?
+                Nos encantaría escucharte.
             </p>
         </section>
 
@@ -61,19 +60,21 @@
 
             <div class="contacto-info">
 
-                <h2>Contactate con CAD</h2>
+                <span class="contacto-etiqueta">CONTACTANOS</span>
 
-                <p>
-                    En CAD nos encanta compartir el sabor de lo casero.
-                    Estamos disponibles para responder tus dudas y ayudarte
-                    con tus pedidos.
+                <h2>Nos encanta saber de vos</h2>
+
+                <p class="contacto-descripcion">
+                    En CAD creemos que cada preparación tiene algo especial.
+                    Por eso queremos estar cerca tuyo y ayudarte en lo que necesites.
                 </p>
 
                 <div class="contacto-dato">
                     <span class="material-symbols-outlined">location_on</span>
                     <div>
-                        <h3>Ubicación</h3>
-                        <p>Av. Siempre Viva 2450</p>
+                        <h3>Ubicaciónes</h3>
+                        <p>Santa maria bacacay 
+                            y  3 de febrero</p>
                     </div>
                 </div>
 
@@ -81,16 +82,21 @@
                     <span class="material-symbols-outlined">mail</span>
                     <div>
                         <h3>Correo electrónico</h3>
-                        <p>Podés escribirnos mediante el formulario.</p>
+                        <p>Contactanos a través del formulario.</p>
                     </div>
                 </div>
 
                 <div class="contacto-dato">
-                    <span class="material-symbols-outlined">favorite</span>
+                    <span class="material-symbols-outlined">schedule</span>
                     <div>
-                        <h3>Nuestra atención</h3>
-                        <p>Queremos que disfrutes de cada preparación.</p>
+                        <h3>Atención</h3>
+                        <p>Estamos para responder tus consultas.</p>
                     </div>
+                </div>
+
+                <div class="contacto-frase">
+                    <span class="material-symbols-outlined">favorite</span>
+                    <p>Hecho con dedicación, pensado para compartir.</p>
                 </div>
 
             </div>
@@ -98,6 +104,9 @@
             <div class="contacto-formulario">
 
                 <h2>Envianos un mensaje</h2>
+                <p class="formulario-subtitulo">
+                    Completá tus datos y contanos cómo podemos ayudarte.
+                </p>
 
                 <form id="formContacto">
 
@@ -105,7 +114,7 @@
                     <input
                         type="text"
                         id="nombre"
-                        placeholder="Ingresá tu nombre"
+                        placeholder="Ej: María Pérez"
                         required
                     >
 
@@ -121,7 +130,7 @@
                     <input
                         type="text"
                         id="asunto"
-                        placeholder="¿Sobre qué querés consultar?"
+                        placeholder="Motivo de tu consulta"
                         required
                     >
 
@@ -135,6 +144,7 @@
 
                     <button type="submit" class="btn-contacto">
                         Enviar mensaje
+                        <span class="material-symbols-outlined">send</span>
                     </button>
 
                 </form>
@@ -149,12 +159,12 @@
 
     <footer>
         <h2>CAD</h2>
-        <p>sophia fernandez y martina gavazza.</p>
-        <p>Mano Amiga Santa Maria</p>
+        <p>Un poquito de sabor casero en cada momento.</p>
+        <p>Mano Amiga Santa María</p>
         <p>Contacto CAD</p>
     </footer>
 
     <script type="module" src="contacto.js"></script>
-
+    <script src="contador.js"></script>
 </body>
 </html>

@@ -5,15 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAD</title>
+     <link rel="icon" type="image/png" href="IMG/logo-cad.png">
+    <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
 
     <link rel="stylesheet" href="estilo.css">
-
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=shopping_cart" />
 </head>
 
 <body>
 
-  <header>
+<header>
     <div class="header-inner">
 
         <a href="index.html" class="logo">
@@ -23,50 +24,113 @@
         <nav>
             <ul>
                 <li><a href="index.html">Inicio</a></li>
-                <li><a href="producto.html">Productos</a></li>
                 <li><a href="contacto.html">Contacto</a></li>
-                <li><a href="carrito.html">🛒</a></li>
                 <li><a href="login.html">Ingresar</a></li>
+                <li>
+                    <a href="carrito.html">
+                        <span class="material-symbols-outlined">shopping_cart</span>
+                        <span id="contadorcarrito"></span>
+</a>
+                    </a>
+                </li>
             </ul>
         </nav>
 
     </div>
 </header>
 
-  <main>
+<main>
 
     <section class="inicio">
-
         <h2>El sabor de lo casero</h2>
-
         <p>
             Descubrí nuestras deliciosas preparaciones
             caseras, elaboradas con dedicación y mucho sabor.
         </p>
+        <a href="producto.html" class="btnInicio">Ver nuestros productos</a>
+    </section>
 
-        <a href="producto.html" class="btnInicio">
-            Ver nuestros productos
-        </a>
+
+     <section class="sobre-cad">
+    <div class="sobre-cad-contenido">
+
+        <div class="sobre-cad-texto">
+            <span class="sobre-cad-etiqueta">QUIÉNES SOMOS</span>
+            <h2>Bienvenidos a CAD</h2>
+
+            <p>
+                CAD nació en nuestra cocina, con las recetas de la familia.
+                Todo empezó haciendo pan casero  y hoy
+                preparamos también alfajores, encurtidos y mucho más.
+            </p>
+
+            <ul class="sobre-cad-lista">
+                <li>
+                    <span class="material-symbols-outlined">check_circle</span>
+                    Elaborado a mano, en pequeñas cantidades
+                </li>
+                <li>
+                    <span class="material-symbols-outlined">check_circle</span>
+                    Ingredientes frescos y recetas de siempre
+                </li>
+                <li>
+                    <span class="material-symbols-outlined">check_circle</span>
+                    Pedidos por encargo para tus ocasiones especiales
+                </li>
+            </ul>
+        </div>
+
+        <div class="sobre-cad-imagen">
+            <img src="IMG/WhatsApp Image 2026-11-29 at 11.19.08 AM (1).jpeg" alt="Productos caseros de CAD">
+            <div class="sobre-cad-sello">
+                <strong>100%</strong>
+                <span>casero</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+
+    <section class="porque-cad">
+
+        <div class="titulo-porque">
+            <h2>¿Por qué elegir CAD?</h2>
+            <p>Elaboramos cada producto con dedicación para compartir momentos especiales.</p>
+        </div>
+
+        <div class="contenedor-razones">
+
+            <div class="tarjeta-razon">
+                <span class="material-symbols-outlined">favorite</span>
+                <h3>Dedicación</h3>
+                <p>Cada preparación está hecha con cariño y atención.</p>
+            </div>
+
+            <div class="tarjeta-razon">
+                <span class="material-symbols-outlined">bakery_dining</span>
+                <h3>Sabor casero</h3>
+                <p>El sabor y la esencia de lo elaborado en casa.</p>
+            </div>
+
+            <div class="tarjeta-razon">
+                <span class="material-symbols-outlined">cake</span>
+                <h3>Variedad</h3>
+                <p>Distintas opciones para disfrutar y compartir.</p>
+            </div>
+
+        </div>
 
     </section>
 
-    <section class="presentacion">
+</main>
 
-        <h2>Bienvenidos a CAD</h2>
-
-        <p>
-            En CAD ofrecemos productos caseros para disfrutar,
-            compartir y acompañar tus momentos especiales.
-        </p>
-
-    </section>
-
-</main>  
-  <footer>
-        <h2>CAD</h2>
-        <p></p>
-        <p>Contacto CAD</p>
-    </footer>
-
+<footer>
+    <h2>CAD</h2>
+    <p>Sophia Fernandez y Martina Gavazza.</p>
+    <p>Mano Amiga Santa Maria</p>
+</footer>
+<script src="contador.js"></script>
 </body>
 </html>
