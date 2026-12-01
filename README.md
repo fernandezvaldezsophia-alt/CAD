@@ -42,4 +42,4 @@ El proyecto está organizado en diferentes archivos HTML, CSS y JavaScript. Cada
 
 ## Autoras
 
-Proyecto realizado como trabajo académico.
+Sophia Fernández Valdes y Martina Gavazza 
